@@ -1,0 +1,17 @@
+// Cloudflare Workers の設定ファイル
+// 「pnpm build で作られた _site フォルダを、そのまま静的サイトとして公開する」という指示書です。
+// GitHub Pages も同じ _site フォルダを公開するので、どちらでも同じ見た目になります。
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Cloudflare ダッシュボード上の Worker 名と違っていても、ビルド時に自動で合わせてくれます
+  "name": "yo-ri-ai",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // ビルド結果の置き場所（Eleventy の出力先と同じ）
+    "directory": "./_site",
+    // /about/ のようなURLを about/index.html に自動でつなぐ
+    "html_handling": "auto-trailing-slash",
+    // 存在しないページは _site/404.html を表示する（GitHub Pages と同じ動き）
+    "not_found_handling": "404-page"
+  }
+}
