@@ -13,5 +13,7 @@
     "html_handling": "auto-trailing-slash",
     // 存在しないページは _site/404.html を表示する（GitHub Pages と同じ動き）
     "not_found_handling": "404-page"
-  }
+  },
+  // PR ごとのプレビュー（npx wrangler preview）に必要な欄。中身は空でOK
+  "previews": {}
 }
