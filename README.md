@@ -39,5 +39,5 @@ pnpm preview:cf   # Cloudflare と同じ動きで確認
 | --- | --- |
 | Build command | `pnpm build` |
 | Deploy command | `npx wrangler deploy` |
-| PR のプレビュー用コマンド | `npx wrangler preview`（`wrangler.jsonc` の `previews` 欄が必要） |
+| PR のプレビュー用コマンド | `npx wrangler versions upload`（PR にブランチ URL とコミット URL がコメントされる。`wrangler.jsonc` の `preview_urls: true` が必要） |
 | Root directory | `/` |
