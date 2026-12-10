@@ -3,8 +3,9 @@
 // GitHub Pages も同じ _site フォルダを公開するので、どちらでも同じ見た目になります。
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // Cloudflare ダッシュボード上の Worker 名と違っていても、ビルド時に自動で合わせてくれます
-  "name": "yo-ri-ai",
+  // Cloudflare ダッシュボード上の Worker 名と必ず同じにする
+  // （違うと PR のプレビュー作成〔wrangler versions upload〕がエラーで止まる）
+  "name": "yo-ri-ai-github-io",
   "compatibility_date": "2026-12-01",
   // 本番公開は GitHub Pages なので、Cloudflare の本番URL（workers.dev）は使わない
   "workers_dev": false,
