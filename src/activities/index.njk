@@ -1,0 +1,37 @@
+---
+layout: renewal.njk
+title: これまでの活動 | YORIAI CAFE
+navCurrent: activities
+---
+{#
+  お手本ページ：イベント一覧（Figma: 📚 これまでの活動）
+  リニューアル後のページは、このページと同じ組み立て方で作ります。
+  イベントの中身は src/_data/events.json にあります。
+#}
+{% import "renewal/components.njk" as ui %}
+
+{{ ui.pageTitle("ACTIVITIES", "これまでの活動", "これまで神奈川県茅ヶ崎市と連携して、勉強会を行ってきました。") }}
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("UPCOMING", "これからの予定") }}
+    {%- for event in events.upcoming %}
+    {{ ui.eventCard(event.date, event.title, event.place) }}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("ARCHIVE", "開催した勉強会") }}
+    {%- for event in events.archive %}
+    {{ ui.eventCard(event.date, event.title, event.place) }}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="pt-10 pb-14 md:pt-14 md:pb-20">
+  <div class="site-container">
+    {{ ui.cta("次回の勉強会に参加してみませんか？", "会場へのアクセス →", "/access/") }}
+  </div>
+</section>

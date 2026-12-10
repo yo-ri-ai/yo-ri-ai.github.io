@@ -1,0 +1,63 @@
+/*
+ * リニューアル用のスタイル（デザイントークンの正本）
+ *
+ * - このファイルは「新しいデザインのページ」だけが読み込みます。
+ *   古いページ（css/style.css を使うページ）には一切影響しません。
+ * - ビルドすると _site/assets/renewal.css に書き出されます（.eleventy.js 参照）。
+ * - 値を変えるときは、必ずこのファイルの @theme だけで行います。
+ *   詳しいルールは docs/design-guideline.md を読んでください。
+ */
+
+/* source(none) で自動スキャンを止め、下の @source で読む場所を指定する */
+@import "tailwindcss" source(none);
+@import "@jumpu-ui/tailwindcss";
+
+/* Tailwind が使われているクラスを探しに行く場所 */
+@source "../src";
+
+@theme {
+  /*
+   * ブランド色（primary）
+   * Figma の color/primary-* と同じ値。Tailwind の sky を使う。
+   */
+  --color-primary-50: var(--color-sky-50);
+  --color-primary-100: var(--color-sky-100);
+  --color-primary-200: var(--color-sky-200);
+  --color-primary-300: var(--color-sky-300);
+  --color-primary-400: var(--color-sky-400);
+  --color-primary-500: var(--color-sky-500);
+  --color-primary-600: var(--color-sky-600);
+  --color-primary-700: var(--color-sky-700);
+  --color-primary-800: var(--color-sky-800);
+  --color-primary-900: var(--color-sky-900);
+  --color-primary-950: var(--color-sky-950);
+
+  /*
+   * 文字の書体：端末に入っている書体（デバイスフォント）だけを使う。
+   * Google Fonts など外部サービスからは読み込まない。
+   * Figma では Noto Sans JP で作られているが、実装では下の順に端末の書体を探す。
+   */
+  --font-sans:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+}
+
+/*
+ * ページの幅をそろえる枠。
+ * 中身の最大幅は 1024px（Tailwind の max-w-5xl と同じ）で、中央寄せ。
+ * 画面が狭いときは左右に 20px のすき間をとる。
+ */
+@utility site-container {
+  width: 100%;
+  max-width: calc(var(--container-5xl) + var(--spacing) * 10);
+  margin-inline: auto;
+  padding-inline: calc(var(--spacing) * 5);
+}
+
+@layer base {
+  body {
+    color: var(--color-gray-800);
+    line-height: var(--leading-relaxed);
+  }
+}
