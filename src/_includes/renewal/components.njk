@@ -1,0 +1,112 @@
+{#
+  リニューアル用の部品（コンポーネント）集
+
+  使い方（ページの先頭で読み込む）:
+    {% import "renewal/components.njk" as ui %}
+    {{ ui.button("会場へのアクセス →", "/access/") }}
+
+  ここにある部品は Figma の「Components」と1対1で対応しています。
+  見た目を変えたいときは、ページ側でクラスを足さず、この部品を直します。
+  ルールの全体は docs/design-guideline.md を読んでください。
+#}
+
+{#
+  ■ rounded-button（Figma: rounded-button / class=button）
+  その場面でいちばん勧めたい操作。1つの場面に1つまで。
+  - text: ボタンの文字
+  - href: リンク先。空なら <button> になる
+  - disabled: true で押せない状態（<button> のときだけ）
+  Jumpu UI の jumpu-button に、角丸・余白と、Figma どおりの hover / active の色を足している。
+#}
+{% macro button(text, href="", disabled=false) %}
+{%- set cls = "jumpu-button rounded-full px-7 py-3.5 text-base font-bold leading-relaxed text-center hover:brightness-100 active:brightness-100 hover:not-disabled:bg-primary-800 active:not-disabled:bg-primary-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700" -%}
+{%- if href and not disabled -%}
+<a href="{{ href }}" class="{{ cls }}">{{ text }}</a>
+{%- else -%}
+<button type="button" class="{{ cls }}"{% if disabled %} disabled{% endif %}>{{ text }}</button>
+{%- endif -%}
+{% endmacro %}
+
+{#
+  ■ rounded-button（Figma: rounded-button / class=outlined-button）
+  button と並べて置く、2番目の操作。
+  枠線が 1px あるぶん、余白を 1px 減らして button と同じ大きさ（高さ54px）にしている。
+#}
+{% macro outlinedButton(text, href="", disabled=false) %}
+{%- set cls = "jumpu-outlined-button rounded-full px-[calc(--spacing(7)-1px)] py-[calc(--spacing(3.5)-1px)] text-base font-bold leading-relaxed text-center bg-white disabled:bg-gray-300 hover:brightness-100 active:brightness-100 hover:not-disabled:bg-primary-100 hover:not-disabled:border-primary-800 hover:not-disabled:text-primary-800 active:not-disabled:bg-primary-100 active:not-disabled:border-primary-900 active:not-disabled:text-primary-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700" -%}
+{%- if href and not disabled -%}
+<a href="{{ href }}" class="{{ cls }}">{{ text }}</a>
+{%- else -%}
+<button type="button" class="{{ cls }}"{% if disabled %} disabled{% endif %}>{{ text }}</button>
+{%- endif -%}
+{% endmacro %}
+
+{#
+  ■ nav-button（Figma: nav-button）
+  ヘッダーのメニュー1つ分。current が true だと「今いるページ」として色がつく。
+#}
+{% macro navButton(text, href, current=false) %}
+<a href="{{ href }}" class="block rounded-full px-4 py-2.5 text-base font-medium leading-relaxed whitespace-nowrap {% if current %}bg-primary-100 text-primary-700{% else %}text-gray-800 hover:text-primary-700{% endif %}"{% if current %} aria-current="page"{% endif %}>{{ text }}</a>
+{% endmacro %}
+
+{#
+  ■ Section Heading（Figma: Section Heading）
+  セクションの見出し。上に小さな英字ラベル、下に日本語の見出し。
+#}
+{% macro sectionHeading(label, title) %}
+<hgroup class="flex flex-col gap-1">
+  <p class="text-xs font-bold leading-relaxed text-primary-700">{{ label }}</p>
+  <h2 class="text-2xl font-bold leading-snug text-gray-800 sm:text-3xl">{{ title }}</h2>
+</hgroup>
+{% endmacro %}
+
+{#
+  ■ Event Card（Figma: Event Card）
+  勉強会・お知らせの1件分。
+  - date: 日付（例: 2026-11-14）
+  - title: イベント名
+  - place: 会場（先頭に 📍 がつく）
+#}
+{% macro eventCard(date, title, place) %}
+<article class="jumpu-card flex flex-col gap-1 rounded-xl border-gray-200 px-7 py-5 leading-relaxed sm:min-h-20 sm:flex-row sm:items-center sm:gap-8 sm:py-3">
+  <p class="shrink-0 text-base font-bold tabular-nums text-primary-700"><time datetime="{{ date }}">{{ date }}</time></p>
+  <div class="flex min-w-0 flex-1 flex-col gap-1">
+    <h3 class="text-lg font-bold text-gray-800">{{ title }}</h3>
+    <p class="text-sm text-gray-500"><span aria-hidden="true">📍 </span>{{ place }}</p>
+  </div>
+</article>
+{% endmacro %}
+
+{#
+  ■ Page Title（Figma: Page Title）
+  ページのいちばん上に置く、グレー背景の大見出し。
+  - label: 小さな英字ラベル（例: ACTIVITIES）
+  - title: ページ名
+  - lead: 説明文（1〜2文）
+  パンくず（トップ › ページ名）は自動でつく。
+#}
+{% macro pageTitle(label, title, lead="") %}
+<section class="bg-stone-100 pt-14 pb-10 md:pt-20 md:pb-14">
+  <div class="site-container flex flex-col gap-3">
+    <nav aria-label="パンくずリスト" class="text-xs leading-relaxed text-gray-500">
+      <a href="/" class="hover:underline">トップ</a><span class="mx-2" aria-hidden="true">›</span><span aria-current="page">{{ title }}</span>
+    </nav>
+    <p class="text-sm font-bold leading-relaxed text-primary-700">{{ label }}</p>
+    <h1 class="text-3xl font-bold leading-snug text-gray-800 md:text-4xl">{{ title }}</h1>
+    {%- if lead %}
+    <p class="text-base leading-relaxed text-gray-500">{{ lead }}</p>
+    {%- endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{#
+  ■ CTA（Figma: CTA）
+  ページの最後に置く、行動をうながす帯。ボタンは rounded-button（button）を1つだけ置く。
+#}
+{% macro cta(text, buttonText, href) %}
+<div class="flex flex-col items-start gap-6 rounded-2xl bg-primary-100 px-6 py-8 md:flex-row md:items-center md:justify-between md:px-10">
+  <p class="text-xl font-bold leading-snug text-gray-800 md:text-2xl">{{ text }}</p>
+  {{ button(buttonText, href) }}
+</div>
+{% endmacro %}

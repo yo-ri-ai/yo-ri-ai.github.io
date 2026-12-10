@@ -2,6 +2,12 @@
 
 非エンジニアが GitHub を通じて学習するための場所です。
 
+## リニューアル中のデザイン
+
+新しいデザインのページは、デザインガイドライン（[docs/design-guideline.md](docs/design-guideline.md)）に沿って作ります。
+お手本は「これまでの活動」ページ（`src/activities/index.njk` → `/activities/`）です。
+今あるトップページなどは、古いデザインのまま残しています。
+
 ## サイトの公開のしくみ
 
 このサイトは、1回のビルドで作った `_site` フォルダを、2か所で公開しています。
@@ -33,5 +39,5 @@ pnpm preview:cf   # Cloudflare と同じ動きで確認
 | --- | --- |
 | Build command | `pnpm build` |
 | Deploy command | `npx wrangler deploy` |
-| PR のプレビュー用コマンド | `npx wrangler preview`（`wrangler.jsonc` の `previews` 欄が必要） |
+| PR のプレビュー用コマンド | `npx wrangler preview`（`wrangler.jsonc` の `previews` 欄が必要。`npx wrangler versions upload` にするとビルドが失敗する） |
 | Root directory | `/` |
