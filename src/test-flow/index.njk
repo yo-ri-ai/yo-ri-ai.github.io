@@ -1,0 +1,14 @@
+---
+layout: renewal.njk
+title: テストページ | YORIAI CAFE
+---
+{% import "renewal/components.njk" as ui %}
+
+{{ ui.pageTitle("TEST", "テストページ", "流れ確認用のテストページです。") }}
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("CHECK", "見出し") }}
+    <p class="text-base leading-relaxed text-gray-800">これは流れ確認用の短い文章です。</p>
+  </div>
+</section>
