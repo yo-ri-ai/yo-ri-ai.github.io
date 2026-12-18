@@ -1,0 +1,28 @@
+---
+layout: renewal.njk
+title: サイトマップ | YORIAI CAFE
+---
+{% import "renewal/components.njk" as ui %}
+
+{{ ui.pageTitle("SITEMAP", "サイトマップ", "このサイトのページ一覧です。") }}
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("PAGES", "ページ一覧") }}
+    <nav aria-label="サイトマップ">
+      <ul class="flex flex-col gap-2">
+        {%- set pages = [
+          { title: "ホーム", href: "/" },
+          { title: "私たちについて", href: "/about/" },
+          { title: "これまでの活動", href: "/activities/" },
+          { title: "アクセス", href: "/access/" }
+        ] -%}
+        {%- for page in pages %}
+        <li>
+          <a href="{{ page.href }}" class="text-base leading-relaxed text-primary-700 hover:underline">{{ page.title }}</a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</section>
