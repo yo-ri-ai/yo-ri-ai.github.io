@@ -66,8 +66,10 @@ navCurrent: activities
 </section>
 ```
 
-- `navCurrent` には、ヘッダーで強調したいメニューを書きます（`top` / `activities` / `access`）。
+- `navCurrent` には、ヘッダーで強調したいメニューを書きます（`top` / `about` / `activities` / `access`）。
 - ページの組み立ては「Page Title → いくつかの Section → 必要なら CTA」の順です。
+- ヘッダーとフッターのナビは共通の決まりです。ナビに載せるのは主要なページだけにして、詳細ページは一覧やパンくずから辿ります。
+- ページ側で `renewal.njk` のナビを変えません。ナビに載せるページを増やしたいときは人に相談します（講座ではPR本文に書きます）。
 
 ---
 

@@ -4,13 +4,14 @@
   ページの先頭（front matter）で次のように指定して使います。
     layout: renewal.njk
     title: ページ名 | YORIAI CAFE
-    navCurrent: activities   ← ヘッダーで強調するメニュー（top / activities / access）
+    navCurrent: activities   ← ヘッダーで強調するメニュー（top / about / activities / access）
 
   古いページ用の base.njk とは別物です。base.njk は変更しません。
 #}
 {% import "renewal/components.njk" as ui %}
 {%- set nav = [
   { key: "top", text: "トップ", href: "/" },
+  { key: "about", text: "私たちについて", href: "/about/" },
   { key: "activities", text: "これまでの活動", href: "/activities/" },
   { key: "access", text: "アクセス", href: "/access/" }
 ] -%}
@@ -59,6 +60,7 @@
             {%- for item in nav %}
             <li><a href="{{ item.href }}" class="hover:underline">{{ item.text }}</a></li>
             {%- endfor %}
+            <li><a href="/sitemap/" class="hover:underline">サイトマップ</a></li>
           </ul>
         </nav>
       </div>

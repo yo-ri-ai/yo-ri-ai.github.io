@@ -29,6 +29,7 @@
 - ルールにない部品が必要になったら、勝手に色や独自クラスを作らず、既存の部品を組み合わせるか、`src/_includes/renewal/components.njk` に追加する。作ったものはPR本文に書く。
 - 解釈したこと・迷ったこと・確認してほしいことは、`.github/pull_request_template.md` の見出しに沿ってPR本文に書く。
 - 共通ファイル（`src/_layouts/renewal.njk`、`src/_includes/renewal/components.njk`、`src/_data/events.json`、`styles/renewal.css` など）を変えたときは、どこを変えたかPR本文に書く。変える必要がないときは触らない。
+- ヘッダー・フッターのナビ（`src/_layouts/renewal.njk`）は、原則としてIssueの対応では変えない。ページをナビに追加したいときはPR本文に書く。
 - ページのURLやファイルの置き場所は、Issueに指定があればそれに従う。指定がなければ既存のページと `src/sitemap/index.njk` に合わせる。
 
 ## PRを作るとき
