@@ -1,0 +1,118 @@
+---
+layout: renewal.njk
+title: 口コミ | YORIAI CAFE
+---
+{% import "renewal/components.njk" as ui %}
+
+{{ ui.pageTitle("REVIEW", "口コミ", "お客様からいただいた口コミをご紹介します。") }}
+
+{%- set reviews = [
+  { age: "20代", gender: "女性", rating: 5, stars: "★★★★★", content: "茅ヶ崎駅からバスですぐで、初めてでも迷わず来られました。店内は明るくて居心地がよく、ハンドドリップのコーヒーがとてもおいしかったです。" },
+  { age: "30代", gender: "男性", rating: 5, stars: "★★★★★", content: "アクセスが分かりやすく、仕事の合間に立ち寄りやすいです。落ち着いた雰囲気で、スイーツも本格的でした。" },
+  { age: "40代", gender: "女性", rating: 4, stars: "★★★★☆", content: "海辺の近くにあるカフェで、雰囲気がとても素敵でした。ランチのキッシュプレートが野菜たっぷりでおいしかったです。" },
+  { age: "50代", gender: "男性", rating: 5, stars: "★★★★★", content: "会議室で勉強会に参加したあとに利用しました。スタッフの方が親切で、コーヒーも香りが良く満足です。" },
+  { age: "60代", gender: "女性", rating: 5, stars: "★★★★★", content: "落ち着いた店内でゆっくり過ごせました。季節のフルーツタルトが華やかで、おしゃべりも弾みました。" },
+  { age: "70代", gender: "男性", rating: 4, stars: "★★★★☆", content: "駅からのバスが便利で、初めてでも安心して行けました。コーヒーが飲みやすく、また来たいです。" },
+  { age: "80代", gender: "女性", rating: 5, stars: "★★★★★", content: "明るくて清潔な店内で、気持ちよく過ごせました。お子様連れでも入りやすそうで、家族にもすすめたいです。" },
+  { age: "20代", gender: "男性", rating: 5, stars: "★★★★★", content: "おしゃれな雰囲気で、写真を撮りたくなるようなカフェです。カフェラテが濃厚でおいしかったです。" },
+  { age: "30代", gender: "女性", rating: 4, stars: "★★★★☆", content: "アクセスがよく、待ち時間もほとんどありませんでした。ランチのスパイスカレーが優しい味でおいしかったです。" },
+  { age: "50代", gender: "女性", rating: 5, stars: "★★★★★", content: "海が見える場所で、ゆったりとした時間を過ごせました。フードもドリンクも丁寧に作られていて、また立ち寄りたいです。" }
+] -%}
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    <div class="jumpu-card flex flex-col gap-2 rounded-xl border-gray-200 px-7 py-5 leading-relaxed">
+      <p class="text-sm font-bold leading-relaxed text-gray-500">平均評価</p>
+      <p class="text-3xl font-bold leading-snug text-gray-800">4.7 <span class="text-base font-bold text-gray-500">/ 5</span></p>
+      <p class="text-lg font-bold leading-none text-primary-700" aria-label="5点満点中4.7点"><span aria-hidden="true">★★★★★</span></p>
+    </div>
+
+    {{ ui.sectionHeading("VOICES", "お客様の声") }}
+    <div class="grid gap-6 md:grid-cols-2">
+      {%- for review in reviews %}
+      <article class="jumpu-card flex h-full flex-col gap-3 rounded-xl border-gray-200 px-7 py-5 leading-relaxed">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm font-bold leading-relaxed text-gray-800">{{ review.age }}・{{ review.gender }}</p>
+          <p class="text-base font-bold leading-relaxed text-primary-700" aria-label="5点満点中{{ review.rating }}点"><span aria-hidden="true">{{ review.stars }}</span></p>
+        </div>
+        <p class="text-base leading-relaxed text-gray-800">{{ review.content }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("POST A REVIEW", "口コミを投稿する") }}
+    <p class="text-base leading-relaxed text-gray-500">利用された感想をお聞かせください。</p>
+
+    <form id="review-form" class="flex flex-col gap-8">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="review-age" class="text-sm font-bold leading-relaxed text-gray-800">年代</label>
+          <select id="review-age" name="age" class="jumpu-select w-full" required>
+            <option value="" disabled selected>選択してください</option>
+            <option>20代</option>
+            <option>30代</option>
+            <option>40代</option>
+            <option>50代</option>
+            <option>60代</option>
+            <option>70代</option>
+            <option>80代以上</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="review-attribute" class="text-sm font-bold leading-relaxed text-gray-800">属性</label>
+          <select id="review-attribute" name="attribute" class="jumpu-select w-full" required>
+            <option value="" disabled selected>選択してください</option>
+            <option>女性</option>
+            <option>男性</option>
+            <option>その他</option>
+            <option>回答しない</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="flex flex-col gap-2">
+        <legend class="text-sm font-bold leading-relaxed text-gray-800">★5段階評価</legend>
+        <div class="flex flex-wrap gap-6">
+          <label class="flex items-center gap-2 text-base leading-relaxed text-gray-800">
+            <input type="radio" name="rating" value="5" class="jumpu-input" required>
+            <span><span aria-hidden="true">★★★★★</span> 5</span>
+          </label>
+          <label class="flex items-center gap-2 text-base leading-relaxed text-gray-800">
+            <input type="radio" name="rating" value="4" class="jumpu-input">
+            <span><span aria-hidden="true">★★★★☆</span> 4</span>
+          </label>
+          <label class="flex items-center gap-2 text-base leading-relaxed text-gray-800">
+            <input type="radio" name="rating" value="3" class="jumpu-input">
+            <span><span aria-hidden="true">★★★☆☆</span> 3</span>
+          </label>
+          <label class="flex items-center gap-2 text-base leading-relaxed text-gray-800">
+            <input type="radio" name="rating" value="2" class="jumpu-input">
+            <span><span aria-hidden="true">★★☆☆☆</span> 2</span>
+          </label>
+          <label class="flex items-center gap-2 text-base leading-relaxed text-gray-800">
+            <input type="radio" name="rating" value="1" class="jumpu-input">
+            <span><span aria-hidden="true">★☆☆☆☆</span> 1</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="flex flex-col gap-2">
+        <label for="review-content" class="text-sm font-bold leading-relaxed text-gray-800">内容</label>
+        <textarea id="review-content" name="content" rows="6" class="jumpu-textarea w-full" required></textarea>
+      </div>
+
+      <div class="flex">
+        {{ ui.button("口コミを投稿する") }}
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.getElementById("review-form")?.addEventListener("submit", (event) => event.preventDefault());
+</script>
