@@ -1,0 +1,79 @@
+---
+layout: renewal.njk
+title: MENU | YORIAI CAFE
+---
+{% import "renewal/components.njk" as ui %}
+
+{%- set categories = [
+  {
+    label: "COFFEE",
+    title: "コーヒー",
+    description: "自家焙煎のスペシャルティコーヒーを、一杯ずつ丁寧にハンドドリップで淹れています。",
+    items: [
+      { name: "オリジナルブレンド（Hot / Iced）", price: "¥550", description: "苦味と酸味のバランスが良く、毎日飲みたくなる定番の味わい。" },
+      { name: "本日のコーヒー（Hot / Iced）", price: "¥600", description: "世界中から厳選した旬のコーヒー豆を日替わりでご用意しています。" },
+      { name: "カフェラテ（Hot / Iced）", price: "¥600", description: "濃厚なエスプレッソに、きめ細かくスチームしたミルクを合わせました。" },
+      { name: "キャラメルマキアート（Hot / Iced）", price: "¥650", description: "自家製のほろ苦いキャラメルソースが香る、デザート感覚の一杯。" },
+      { name: "水出しアイスコーヒー（Iced）", price: "¥580", description: "8時間かけてじっくり抽出した、すっきりとした後味と豊かな香り。" }
+    ]
+  },
+  {
+    label: "OTHER DRINKS",
+    title: "その他のドリンク",
+    description: "コーヒーが苦手な方や、お子様にもお楽しみいただけるメニューです。",
+    items: [
+      { name: "アールグレイティー（Hot / Iced）", price: "¥550", description: "ベルガモットの爽やかな香りが広がる、上品な味わいの紅茶。" },
+      { name: "チャイ（Hot / Iced）", price: "¥630", description: "数種類のスパイスとアッサム茶葉を煮出した、体の芯から温まる一杯。" },
+      { name: "自家製レモネード（Hot / Iced / Soda）", price: "¥600", description: "国産レモンをじっくり漬け込んだ、甘酸っぱく爽やかなドリンク。" },
+      { name: "宇治抹茶ラテ（Hot / Iced）", price: "¥630", description: "香り高い京都産の宇治抹茶を使用した、濃厚でまろやかなラテ。" },
+      { name: "100% りんごジュース", price: "¥450", description: "" }
+    ]
+  },
+  {
+    label: "FOOD",
+    title: "フード（11:00〜15:00）",
+    description: "ランチタイムにぴったりの、野菜たっぷりな軽食メニューです。",
+    note: "※プラス¥300でセットドリンクをお付けできます。",
+    items: [
+      { name: "厚切りベーコンと彩り野菜のキッシュプレート", price: "¥1,100", description: "サクサクのパイ生地に具材をたっぷり詰め込んだ自家製キッシュ。サラダ・スープ付き。" },
+      { name: "アボカドと海老のバジルサンド", price: "¥980", description: "全粒粉のカンパーニュに、ぷりぷりの海老と濃厚なアボカドをサンドしました。" },
+      { name: "季節野菜のスパイスカレー", price: "¥1,200", description: "数種類のスパイスをブレンドした、辛さ控えめでコクのある特製カレー。" },
+      { name: "厚切りバタートースト", price: "¥500", description: "外はカリッと、中はもちもちの湯種食パンに、発酵バターを贅沢にのせました。" }
+    ]
+  },
+  {
+    label: "SWEETS",
+    title: "スイーツ",
+    description: "コーヒーとの相性を考えて作った、パティシエ特製の手作りスイーツです。",
+    items: [
+      { name: "濃厚バスクチーズケーキ", price: "¥600", description: "表面の香ばしい焼き目と、中のとろけるような食感が特徴の人気No.1スイーツ。" },
+      { name: "クラシック・ガトーショコラ", price: "¥580", description: "カカオ70%のクーベルチュールチョコレートを使用した、しっとり濃厚な味わい。" },
+      { name: "季節のフルーツタルト", price: "¥680", description: "旬のフルーツをふんだんに盛り付けた、見た目も華やかなタルト。（数量限定）" },
+      { name: "自家製カスタードプリン", price: "¥500", description: "昔ながらの少し固めな食感に、ほろ苦いカラメルソースをたっぷりかけました。" }
+    ]
+  }
+] -%}
+
+{{ ui.pageTitle("CAFE MENU", "MENU", "このカフェのメニューページです。") }}
+
+{%- for category in categories %}
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      {{ ui.sectionHeading(category.label, category.title) }}
+      <p class="text-base leading-relaxed text-gray-500">{{ category.description }}</p>
+      {%- if category.note %}
+      <p class="text-sm leading-relaxed text-gray-500">{{ category.note }}</p>
+      {%- endif %}
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+      {%- for item in category.items %}
+      {{ ui.menuItem(item.name, item.price, item.description) }}
+      {%- endfor %}
+    </div>
+    {%- if loop.last %}
+    <p class="text-sm leading-relaxed text-gray-500">※表示価格はすべて税込です。</p>
+    {%- endif %}
+  </div>
+</section>
+{%- endfor %}

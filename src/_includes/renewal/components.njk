@@ -78,6 +78,26 @@
 {% endmacro %}
 
 {#
+  ■ Menu Item（Figma: Menu Item）
+  メニューの商品1件分。商品画像は今はアタリの四角形を表示する。
+  - name: 商品名
+  - price: 価格（例: ¥550）
+  - description: 商品の説明（空でもよい）
+#}
+{% macro menuItem(name, price, description="") %}
+<article class="jumpu-card flex h-full flex-col gap-4 rounded-xl border-gray-200 px-7 py-5 leading-relaxed">
+  <div class="flex aspect-video w-full items-center justify-center rounded-xl bg-stone-100 text-xs leading-relaxed text-gray-500" aria-hidden="true">画像アタリ</div>
+  <div class="flex flex-1 flex-col gap-2">
+    <h3 class="text-lg font-bold text-gray-800">{{ name }}</h3>
+    <p class="text-base font-bold tabular-nums text-primary-700">{{ price }}</p>
+    {%- if description %}
+    <p class="text-sm leading-relaxed text-gray-500">{{ description }}</p>
+    {%- endif %}
+  </div>
+</article>
+{% endmacro %}
+
+{#
   ■ Page Title（Figma: Page Title）
   ページのいちばん上に置く、グレー背景の大見出し。
   - label: 小さな英字ラベル（例: ACTIVITIES）
