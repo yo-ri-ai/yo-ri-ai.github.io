@@ -1,0 +1,42 @@
+---
+layout: renewal.njk
+title: お問い合わせ | YORIAI CAFE
+---
+{% import "renewal/components.njk" as ui %}
+
+{{ ui.pageTitle("CONTACT", "お問い合わせ", "ご不明な点やトラブルがありましたら、お気軽にお問い合わせください。") }}
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("CONTACT", "お問い合わせBOX") }}
+    <p class="text-base leading-relaxed text-gray-500">お問い合わせに対する回答は、第3営業日までにご指定のメールアドレスに送信いたしますので、どんなことでもお気軽にお問い合わせください。</p>
+
+    <form id="contact-form" class="flex flex-col gap-8">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-2 md:col-span-2">
+          <label for="contact-email" class="text-sm font-bold leading-relaxed text-gray-800">ご指定のメールアドレス</label>
+          <input type="email" id="contact-email" name="email" class="jumpu-input w-full" autocomplete="email" required>
+        </div>
+
+        <div class="flex flex-col gap-2 md:col-span-2">
+          <label for="contact-message" class="text-sm font-bold leading-relaxed text-gray-800">お問い合わせ内容</label>
+          <textarea id="contact-message" name="message" rows="6" class="jumpu-textarea w-full" required></textarea>
+        </div>
+
+        <div class="flex flex-col gap-2 md:col-span-2">
+          <label for="contact-file" class="text-sm font-bold leading-relaxed text-gray-800">添付ファイル</label>
+          <input type="file" id="contact-file" name="attachment" class="jumpu-input w-full">
+          <p class="text-xs leading-relaxed text-gray-500">添付ファイルがある場合は選択してください。</p>
+        </div>
+      </div>
+
+      <div class="flex">
+        {{ ui.button("お問い合わせを送信する") }}
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.getElementById("contact-form")?.addEventListener("submit", (event) => event.preventDefault());
+</script>
