@@ -1,0 +1,37 @@
+---
+layout: renewal.njk
+title: アクセスマップ | YORIAI CAFE
+navCurrent: access
+---
+{% import "renewal/components.njk" as ui %}
+
+{{ ui.pageTitle("ACCESS", "アクセスマップ", "よりあいカフェへのアクセスをご案内します。") }}
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    <p class="rounded-2xl bg-primary-100 px-6 py-8 text-xl font-bold leading-snug text-gray-800 md:px-10 md:text-2xl">よりあいカフェは、BRANCH茅ヶ崎の中にあります</p>
+
+    <div class="flex aspect-video w-full items-center justify-center rounded-xl bg-stone-100 text-sm leading-relaxed text-gray-500" role="img" aria-label="BRANCH茅ヶ崎のアクセスマップのイラスト（準備中）">BRANCH茅ヶ崎のアクセスマップ（イラスト）</div>
+
+    <div class="overflow-hidden rounded-xl border border-gray-200">
+      <iframe title="ハマミーナまなびプラザ 会議室の場所" src="https://maps.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%8C%85%E3%83%B6%E5%B4%8E%E5%B8%82%E6%B5%9C%E8%A6%8B%E5%B9%B311-1&z=16&output=embed" class="h-80 w-full border-0" loading="lazy"></iframe>
+    </div>
+
+    <div class="flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <h2 class="text-2xl font-bold leading-snug text-gray-800 sm:text-3xl"><span aria-hidden="true">🚗 </span>駐車場</h2>
+        <p class="text-base leading-relaxed text-gray-500">BRANCH茅ヶ崎の駐車場をご利用ください。駐車場の場所や利用時間は、BRANCH茅ヶ崎のアクセスマップをご確認ください。</p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h2 class="text-2xl font-bold leading-snug text-gray-800 sm:text-3xl"><span aria-hidden="true">🚲 </span>駐輪場</h2>
+        <p class="text-base leading-relaxed text-gray-500">BRANCH茅ヶ崎の駐輪場をご利用ください。駐輪場の場所や利用方法は、BRANCH茅ヶ崎のアクセスマップをご確認ください。</p>
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-gray-200 px-7 py-5 text-sm leading-relaxed text-gray-500">
+      <p class="font-bold text-gray-800">ハマミーナまなびプラザ 会議室</p>
+      <p>神奈川県茅ヶ崎市浜見平11-1（BRANCH茅ヶ崎2F）</p>
+    </div>
+  </div>
+</section>
