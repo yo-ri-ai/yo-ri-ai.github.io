@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">GitHubを中心にした講座の流れ</title>
+  <desc id="diagram-desc">受講生8名がGitHubにIssue（注文書）を書き、AIを介してそれぞれにPR（検品依頼）が返ってくる流れ。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0369a1"/>
+    </marker>
+    <style>
+      text {
+        font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+        fill: #1f2937;
+      }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #6b7280; }
+      .box-title { font-size: 22px; font-weight: 700; }
+      .box-sub { font-size: 13px; fill: #6b7280; }
+      .card-title { font-size: 28px; font-weight: 700; fill: #0369a1; }
+      .card-sub { font-size: 22px; font-weight: 700; fill: #1f2937; }
+      .card-note { font-size: 13px; fill: #6b7280; }
+      .arrow-label { font-size: 13px; font-weight: 700; fill: #0369a1; }
+      .step-label { font-size: 14px; font-weight: 700; fill: #0369a1; }
+      .note { font-size: 12px; fill: #6b7280; }
+      .person-number { font-size: 19px; font-weight: 700; fill: #0369a1; }
+      .ai-text { font-size: 19px; font-weight: 500; fill: #1f2937; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="800" fill="#ffffff"/>
+
+  <text x="64" y="68" class="title">GitHubを中心にした講座の流れ</text>
+  <text x="64" y="104" class="subtitle">受講生8名がIssue（注文書）を書き、AIを介してそれぞれにPR（検品依頼）が返ってくる</text>
+
+  <rect x="944" y="40" width="272" height="44" rx="22" fill="#e0f2fe"/>
+  <text x="1080" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">1 Issue = 1 PR = 1 Preview</text>
+
+  <rect x="64" y="168" width="270" height="462" rx="28" fill="#f5f5f4" stroke="#e7e5e4" stroke-width="2"/>
+  <text x="88" y="212" class="box-title">受講生 8名</text>
+  <text x="88" y="238" class="box-sub">1人1ページ／1画像の Issue を書く</text>
+
+  <g>
+    <circle cx="126" cy="300" r="32" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="126" y="307" text-anchor="middle" class="person-number">1</text>
+    <circle cx="236" cy="300" r="32" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="236" y="307" text-anchor="middle" class="person-number">2</text>
+    <circle cx="126" cy="370" r="32" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="126" y="377" text-anchor="middle" class="person-number">3</text>
+    <circle cx="236" cy="370" r="32" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="236" y="377" text-anchor="middle" class="person-number">4</text>
+    <circle cx="126" cy="440" r="32" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="126" y="447" text-anchor="middle" class="person-number">5</text>
+    <circle cx="236" cy="440" r="32" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="236" y="447" text-anchor="middle" class="person-number">6</text>
+    <circle cx="126" cy="510" r="32" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="126" y="517" text-anchor="middle" class="person-number">7</text>
+    <circle cx="236" cy="510" r="32" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="236" y="517" text-anchor="middle" class="person-number">8</text>
+  </g>
+  <text x="199" y="592" text-anchor="middle" class="box-sub">それぞれの注文書を書く</text>
+
+  <rect x="410" y="148" width="390" height="492" rx="28" fill="#f0f9ff" stroke="#bae6fd" stroke-width="2"/>
+  <text x="438" y="198" font-size="24" font-weight="700" fill="#082f49">GitHub</text>
+  <text x="438" y="222" class="box-sub">Issue と PR を管理する場所</text>
+
+  <rect x="440" y="250" width="330" height="142" rx="20" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>
+  <text x="605" y="302" text-anchor="middle" class="card-title">Issue</text>
+  <text x="605" y="340" text-anchor="middle" class="card-sub">注文書</text>
+  <text x="605" y="368" text-anchor="middle" class="card-note">受講生が書く</text>
+
+  <rect x="440" y="450" width="330" height="150" rx="20" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>
+  <text x="605" y="502" text-anchor="middle" class="card-title">Pull Request</text>
+  <text x="605" y="540" text-anchor="middle" class="card-sub">検品依頼</text>
+  <text x="605" y="570" text-anchor="middle" class="card-note">＋ Cloudflare Preview</text>
+
+  <rect x="880" y="250" width="320" height="350" rx="28" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="1040" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#0369a1">AI</text>
+  <text x="1040" y="326" text-anchor="middle" class="box-sub">（講師がまとめて依頼）</text>
+  <text x="1040" y="386" text-anchor="middle" class="ai-text">Issue を読む</text>
+  <text x="1040" y="424" text-anchor="middle" class="ai-text">ページを実装する</text>
+  <text x="1040" y="462" text-anchor="middle" class="ai-text">PR を作る</text>
+  <text x="1040" y="526" text-anchor="middle" class="box-sub">受講生それぞれにPRを返す</text>
+
+  <line x1="334" y1="321" x2="432" y2="321" stroke="#0369a1" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="383" y="287" text-anchor="middle" class="arrow-label">① Issueを書く</text>
+  <text x="383" y="305" text-anchor="middle" class="arrow-label">（注文書）</text>
+
+  <line x1="770" y1="321" x2="872" y2="321" stroke="#0369a1" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="825" y="303" text-anchor="middle" class="arrow-label">② AIが読む</text>
+
+  <line x1="880" y1="525" x2="778" y2="525" stroke="#0369a1" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="825" y="507" text-anchor="middle" class="arrow-label">③ PRを作る</text>
+
+  <path d="M 605 600 L 605 692 L 199 692 L 199 638" fill="none" stroke="#0369a1" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="610" y="722" text-anchor="middle" class="step-label">④ PR（検品依頼）とプレビューURLが返る</text>
+
+  <text x="1216" y="722" text-anchor="end" class="note">⑤ PRにコメントすると、AIが修正してプレビューを更新</text>
+  <text x="1216" y="744" text-anchor="end" class="note">※ マージは講師が確認してから行います</text>
+</svg>
