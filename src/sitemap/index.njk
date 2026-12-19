@@ -6,17 +6,23 @@ title: サイトマップ | YORIAI CAFE
 
 {{ ui.pageTitle("SITEMAP", "サイトマップ", "このサイトのページ一覧です。") }}
 
+{%- set pages = [
+  { title: "ホーム", href: "/" },
+  { title: "これまでの活動", href: "/activities/" },
+  { title: "イベント", href: "/events/" },
+  { title: "メニュー", href: "/menu/" },
+  { title: "ご予約", href: "/reserve/" },
+  { title: "口コミ", href: "/review/" },
+  { title: "お問い合わせ", href: "/contact/" },
+  { title: "アクセス", href: "/access/" },
+  { title: "サイトマップ", href: "/sitemap/" }
+] -%}
+
 <section class="py-14 md:py-20">
   <div class="site-container flex flex-col gap-8">
     {{ ui.sectionHeading("PAGES", "ページ一覧") }}
     <nav aria-label="サイトマップ">
       <ul class="flex flex-col gap-2">
-        {%- set pages = [
-          { title: "ホーム", href: "/" },
-          { title: "私たちについて", href: "/about/" },
-          { title: "これまでの活動", href: "/activities/" },
-          { title: "アクセス", href: "/access/" }
-        ] -%}
         {%- for page in pages %}
         <li>
           <a href="{{ page.href }}" class="text-base leading-relaxed text-primary-700 hover:underline">{{ page.title }}</a>
@@ -24,5 +30,23 @@ title: サイトマップ | YORIAI CAFE
         {%- endfor %}
       </ul>
     </nav>
+  </div>
+</section>
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("EVENT DETAILS", "イベント詳細") }}
+    <ul class="flex flex-col gap-2">
+      {%- for event in events.upcoming %}
+      <li>
+        <a href="/events/{{ event.date }}/" class="text-base leading-relaxed text-primary-700 hover:underline"><span class="text-gray-500">{{ event.date }}</span>　{{ event.title }}</a>
+      </li>
+      {%- endfor %}
+      {%- for event in events.archive | reverse %}
+      <li>
+        <a href="/events/{{ event.date }}/" class="text-base leading-relaxed text-primary-700 hover:underline"><span class="text-gray-500">{{ event.date }}</span>　{{ event.title }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
   </div>
 </section>
