@@ -1,0 +1,54 @@
+---
+layout: renewal.njk
+title: イベント | YORIAI CAFE
+---
+{% import "renewal/components.njk" as ui %}
+
+{{ ui.pageTitle("EVENTS", "イベント", "イベントのお知らせを掲載しています。") }}
+
+{%- set archiveDesc = events.archive | reverse -%}
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("LATEST", "最新のイベント") }}
+    <div class="grid gap-6 md:grid-cols-3">
+      {%- for event in events.upcoming %}
+      <a href="/events/{{ event.date }}/" class="jumpu-card flex h-full flex-col gap-4 rounded-xl border-gray-200 px-7 py-5 leading-relaxed">
+        <div class="flex aspect-video w-full items-center justify-center rounded-xl bg-stone-100 text-xs leading-relaxed text-gray-500" aria-hidden="true">サムネイル</div>
+        <div class="flex flex-col gap-1">
+          <p class="text-sm leading-relaxed text-gray-500"><time datetime="{{ event.date }}">{{ event.date }}</time></p>
+          <h3 class="text-lg font-bold text-gray-800">{{ event.title }}</h3>
+          <p class="text-sm leading-relaxed text-gray-500"><span aria-hidden="true">📍 </span>{{ event.place }}</p>
+        </div>
+      </a>
+      {%- endfor %}
+      {%- for event in archiveDesc %}
+      {%- if loop.index <= 2 %}
+      <a href="/events/{{ event.date }}/" class="jumpu-card flex h-full flex-col gap-4 rounded-xl border-gray-200 px-7 py-5 leading-relaxed">
+        <div class="flex aspect-video w-full items-center justify-center rounded-xl bg-stone-100 text-xs leading-relaxed text-gray-500" aria-hidden="true">サムネイル</div>
+        <div class="flex flex-col gap-1">
+          <p class="text-sm leading-relaxed text-gray-500"><time datetime="{{ event.date }}">{{ event.date }}</time></p>
+          <h3 class="text-lg font-bold text-gray-800">{{ event.title }}</h3>
+          <p class="text-sm leading-relaxed text-gray-500"><span aria-hidden="true">📍 </span>{{ event.place }}</p>
+        </div>
+      </a>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("ARCHIVE", "アーカイブ") }}
+    <ul class="flex flex-col gap-2">
+      {%- for event in archiveDesc %}
+      {%- if loop.index > 2 %}
+      <li>
+        <a href="/events/{{ event.date }}/" class="text-base leading-relaxed text-primary-700 hover:underline"><span class="text-gray-500">{{ event.date }}</span>　{{ event.title }}</a>
+      </li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
