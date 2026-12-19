@@ -1,0 +1,70 @@
+---
+layout: renewal.njk
+title: ご予約 | YORIAI CAFE
+---
+{% import "renewal/components.njk" as ui %}
+
+{{ ui.pageTitle("RESERVE", "ご予約", "カフェのご予約を受け付けています。") }}
+
+<section class="py-14 md:py-20">
+  <div class="site-container flex flex-col gap-8">
+    {{ ui.sectionHeading("RESERVATION", "ご予約フォーム") }}
+
+    <p class="text-base leading-relaxed text-gray-500">ウェブサイトからのご予約は3ヶ月先まで可能です。それより先の日程は、お電話でご相談ください。</p>
+
+    <form id="reserve-form" class="flex flex-col gap-8">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-2 md:col-span-2">
+          <label for="reserve-name" class="text-sm font-bold leading-relaxed text-gray-800">お名前</label>
+          <input type="text" id="reserve-name" name="name" class="jumpu-input w-full" autocomplete="name" required>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="reserve-phone" class="text-sm font-bold leading-relaxed text-gray-800">電話番号</label>
+          <input type="tel" id="reserve-phone" name="phone" class="jumpu-input w-full" autocomplete="tel" required>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="reserve-email" class="text-sm font-bold leading-relaxed text-gray-800">メールアドレス</label>
+          <input type="email" id="reserve-email" name="email" class="jumpu-input w-full" autocomplete="email" required>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="reserve-datetime" class="text-sm font-bold leading-relaxed text-gray-800">予約日時</label>
+          <input type="datetime-local" id="reserve-datetime" name="reserved_at" class="jumpu-input w-full" required>
+          <p class="text-xs leading-relaxed text-gray-500">カレンダーから、3ヶ月先までの日時を選択できます。</p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="reserve-guests" class="text-sm font-bold leading-relaxed text-gray-800">予約人数</label>
+          <input type="number" id="reserve-guests" name="guests" class="jumpu-input w-full" min="1" step="1" inputmode="numeric" required>
+        </div>
+      </div>
+
+      <div class="flex">
+        {{ ui.button("予約を申し込む") }}
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const form = document.getElementById("reserve-form");
+    const datetime = document.getElementById("reserve-datetime");
+    if (!form || !datetime) return;
+
+    const pad = (value) => String(value).padStart(2, "0");
+    const format = (date) =>
+      `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+
+    const now = new Date();
+    const max = new Date(now);
+    max.setMonth(max.getMonth() + 3);
+
+    datetime.min = format(now);
+    datetime.max = format(max);
+
+    form.addEventListener("submit", (event) => event.preventDefault());
+  })();
+</script>
